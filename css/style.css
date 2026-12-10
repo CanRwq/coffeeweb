@@ -1,0 +1,132 @@
+/* MAXX COFFEE — ana stil dosyası. Renkleri :root içinden değiştirebilirsiniz. */
+:root{
+  --bg:#0b0d12; --bg2:#11151c; --panel:#171c25; --line:#2b3340; --amber:#f0c27a;
+  --text:#f3f1ee; --muted:#a9a5a0; --brown:#7a5239; --brown-lt:#b0825f;
+  --blue:#0069b4; /* logo mavisi */
+  --chrome:linear-gradient(100deg,#6d7076 0%,#f4f5f7 22%,#9a9da3 44%,#ffffff 58%,#7b7e84 80%,#d9dbde 100%);
+  --head:'Montserrat',system-ui,sans-serif; --body:'Newsreader',Georgia,serif;
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--text);font:400 1.125rem/1.7 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid #5ab0f0;outline-offset:3px}
+.wrap{width:min(var(--max),100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);font-weight:300;letter-spacing:.01em;line-height:1.15}
+h2{font-size:clamp(1.9rem,4vw,2.9rem);margin-bottom:1.2rem}
+section{padding:clamp(4.5rem,10vw,8rem) 0}
+.steel{height:3px;border:0;background:var(--chrome);opacity:.85}
+
+/* Başlık çubuğu */
+header.top{position:fixed;inset:0 0 auto;z-index:50;background:rgba(14,14,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+header.top .brand img{height:30px;width:auto}
+nav ul{display:flex;gap:2rem;list-style:none;padding:0}
+nav a{font:500 .88rem var(--head);text-decoration:none;color:var(--muted);letter-spacing:.04em}
+nav a:hover{color:var(--text)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:.5rem .8rem;font:500 .85rem var(--head);cursor:pointer}
+.ig-link{display:inline-flex;align-items:center;gap:.5rem}
+.ig-link svg{width:20px;height:20px}
+
+/* Hero */
+.hero{min-height:100svh;display:grid;align-items:center;padding:7rem 0 4rem;position:relative;overflow:hidden;
+  background:
+   radial-gradient(60% 50% at 78% 30%,rgba(255,255,255,.10),transparent 70%),
+   repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 5px),
+   linear-gradient(160deg,#26272a 0%,#0e0e10 62%)}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%;animation:drift 26s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,13,18,.9) 0%,rgba(11,13,18,.5) 60%,rgba(11,13,18,.72) 100%),linear-gradient(180deg,transparent 70%,var(--bg) 100%)}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.14) translateX(-1.5%)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero-in{z-index:2}.hero-in>*{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero-in .logo-img{animation-delay:.1s}.hero-in h1{animation-delay:.35s}.hero-in p{animation-delay:.6s}.hero-in .btn{animation-delay:.85s}
+.hero .wrap{position:relative}
+.hero .logo-img{width:min(420px,78%);margin-bottom:2.8rem}
+.hero h1{font-size:clamp(2.6rem,8vw,6rem);font-weight:300;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:1.4rem;background-size:200% 100%}
+
+.hero p{max-width:34rem;color:#d4d0cb;margin-bottom:2.2rem}
+.btn{display:inline-block;font:600 .9rem var(--head);letter-spacing:.06em;text-decoration:none;padding:1rem 2rem;border:1px solid #c9ccd1;color:var(--text);background:linear-gradient(180deg,#2c2d31,#18191b);transition:background .25s,border-color .25s}
+.btn:hover{background:var(--blue);border-color:var(--blue)}
+.btn.solid{background:var(--blue);border-color:var(--blue)}.btn.solid:hover{background:#0a7fd6}
+
+/* Hakkımızda */
+.about .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.about p+p{margin-top:1.1rem}.about p{color:#d0ccc7;max-width:38rem}
+
+/* Mekânımız */
+.space{background:var(--bg2)}
+.space header{max-width:40rem;margin-bottom:3rem}.space header p{color:var(--muted)}
+.ph{display:grid;place-items:end start;padding:1rem;height:100%;font:500 .8rem var(--head);color:#7d7f84;
+  background:linear-gradient(115deg,#1c1d20 0%,#35373b 30%,#202124 48%,#3d3f44 66%,#1a1b1e 100%)}
+
+/* Ziyaret */
+.visit .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(2rem,5vw,4rem);align-items:stretch}
+address{font-style:normal;margin:1.4rem 0 2rem;color:#d0ccc7}
+address strong{font:500 1.15rem var(--head);color:var(--text);display:block;margin-bottom:.3rem}
+.map{min-height:380px;border:1px solid var(--line);background:var(--panel)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(1) invert(.9) contrast(.9)}
+
+/* Instagram */
+.insta{background:linear-gradient(180deg,var(--bg2),var(--bg));text-align:center}
+.insta .wrap{max-width:44rem}.insta p{color:var(--muted);margin-bottom:2rem}
+.insta .handle{font:500 1rem var(--head);margin-bottom:1.5rem;color:var(--brown-lt)}
+
+/* Alt bilgi */
+footer{border-top:1px solid var(--line);padding:4rem 0 2rem;background:#0a0a0b}
+footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:2.5rem}
+footer img{width:200px;margin-bottom:1rem}
+footer h3{font:600 .85rem var(--head);letter-spacing:.06em;margin-bottom:.8rem}
+footer p,footer li{color:var(--muted);font-size:1rem}footer ul{list-style:none;padding:0}
+footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
+.copy{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);color:#7c7a77;font-size:.9rem}
+
+/* Çerez bildirimi */
+#cookie-bar{position:fixed;inset:auto 1rem 1rem 1rem;max-width:560px;z-index:60;background:var(--panel);border:1px solid #666a70;padding:1.2rem 1.4rem;font-size:.95rem;display:none}
+#cookie-bar.show{display:block}
+#cookie-bar .row{display:flex;gap:.8rem;margin-top:.9rem;flex-wrap:wrap}
+#cookie-bar button{font:600 .8rem var(--head);padding:.65rem 1.2rem;cursor:pointer;border:1px solid #c9ccd1;background:transparent;color:var(--text)}
+#cookie-bar button.ok{background:var(--blue);border-color:var(--blue)}
+
+/* Yasal / 404 sayfaları */
+.doc{padding:9rem 0 5rem}.doc .wrap{max-width:46rem}.doc h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:1.5rem}
+.doc h2{font-size:1.4rem;margin:2.2rem 0 .6rem}.doc p,.doc li{color:#d0ccc7}.doc ul{padding-left:1.3rem}
+.todo{background:#2a2218;border-left:3px solid var(--brown-lt);padding:.8rem 1rem;margin:1rem 0;font-size:.95rem}
+.nf{min-height:100svh;display:grid;place-items:center;text-align:center;padding:2rem}
+.nf img{width:min(300px,70%);margin:0 auto 2rem}.nf h1{font-size:clamp(4rem,14vw,8rem);background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nf p{color:var(--muted);margin:.5rem 0 2rem}
+
+@media(max-width:860px){
+  .menu-btn{display:block}
+  nav{position:absolute;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+  nav.open{display:block}nav ul{flex-direction:column;gap:0;padding:.5rem 1.25rem 1rem}nav a{display:block;padding:.8rem 0}
+  .about .wrap,.visit .wrap,footer .cols{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Animasyonlar */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+.steel{position:relative;overflow:hidden}
+.steel::after{content:"";position:absolute;top:0;bottom:0;width:20%;background:linear-gradient(100deg,transparent,#fff,transparent);animation:glint 7s ease-in-out infinite}
+@keyframes glint{0%{left:-25%}45%,100%{left:110%}}
+.led{height:2px;background:linear-gradient(90deg,transparent,var(--amber),transparent);box-shadow:0 0 18px 2px rgba(240,194,122,.45);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-100%);transition:transform .7s}
+.btn:hover::after{transform:translateX(100%)}
+/* Galeri: MAXX logosu her fotoğrafın üstünde */
+.insta .handle{color:var(--amber)}
+
+/* Galeri: oranları koruyan sütunlu yerleşim */
+.mason{column-count:3;column-gap:12px}
+.mason figure{break-inside:avoid;margin:0 0 12px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.mason img{width:100%;height:auto;transition:transform .6s}
+.mason figure:hover img{transform:scale(1.03)}
+.mason figure:nth-child(2){--d:.1s}.mason figure:nth-child(3){--d:.2s}.mason figure:nth-child(4){--d:.1s}.mason figure:nth-child(5){--d:.2s}
+.hero-photo{object-position:75% 50%;animation:drift2 26s ease-in-out infinite alternate}
+@keyframes drift2{from{transform:scale(1.02)}to{transform:scale(1.08)}}
+.hero::after{background:linear-gradient(90deg,rgba(11,13,18,.7) 0%,rgba(11,13,18,.3) 55%,rgba(11,13,18,.05) 100%),linear-gradient(180deg,transparent 70%,var(--bg) 100%)}
+@media(max-width:860px){.mason{column-count:2}.hero-photo{object-position:80% 50%}.hero::after{background:linear-gradient(180deg,rgba(11,13,18,.6),rgba(11,13,18,.82))}}
+@media(max-width:480px){.mason{column-count:1}}

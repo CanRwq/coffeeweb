@@ -1,0 +1,12 @@
+[build]
+  publish = "."
+[[redirects]]
+  from = "http://maxxcoffeebakery.com/*"
+  to = "https://maxxcoffeebakery.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.maxxcoffeebakery.com/*"
+  to = "https://maxxcoffeebakery.com/:splat"
+  status = 301
+  force = true
